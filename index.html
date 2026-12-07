@@ -38,7 +38,10 @@
   .counter{animation-delay:1.45s} #btn{animation-delay:1.9s} .hint{animation-delay:2.4s}
   /* opening: the app icon on cream, then it fades away into the home screen */
   #intro{position:fixed;inset:0;z-index:50;background:#fff7e6;display:grid;place-items:center;pointer-events:none;animation:introbg 1.1s ease-in-out .35s both}
-  #intro img{width:66.667vw;height:66.667vw;border-radius:0;display:block;animation:introimg 1.1s ease-in-out .35s both}
+  body::before,body::after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:0}
+  body::before{top:0;height:34px;background:linear-gradient(#fff7e6 0,#fff7e6 12%,rgba(255,247,230,0))}
+  body::after{bottom:0;height:60px;background:linear-gradient(rgba(255,247,230,0),#fff7e6 85%)}
+  #intro img{width:66.667vw;height:66.667vw;border-radius:0;display:block;transform:translateY(8px);animation:introimg 1.1s ease-in-out .35s both}
   @keyframes introbg{from{opacity:1}to{opacity:0;visibility:hidden}}
   @keyframes introimg{from{opacity:1}to{opacity:0}}
   @media (prefers-reduced-motion:reduce){#intro{display:none}}
